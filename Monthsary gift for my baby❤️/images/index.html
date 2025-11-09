@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Enter the Secret Code</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: linear-gradient(180deg, #ffb6d5, #ffd6e6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeInPage 0.8s ease forwards;
+    }
+
+    .lock-card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 300px;
+      transform: translateY(20px);
+      animation: slideUp 0.8s ease forwards 0.3s;
+    }
+
+    .lock-card h2 {
+      color: #d63384;
+      margin-bottom: 25px;
+      font-family: "Times New Roman, Times New Roman";
+      font-weight: 600;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 2px solid #ff9fc6;
+      text-align: center;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 18px;
+      transition: all 0.2s ease;
+    }
+
+    .lock-card input:focus {
+      border-color: #ff6f9c;
+      box-shadow: 0 0 5px #ffcce2;
+    }
+
+    .lock-card button {
+      background: #ff6f9c;
+      border: none;
+      color: white;
+      padding: 10px 25px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .lock-card button:hover {
+      background: #ff4f8c;
+      transform: scale(1.05);
+    }
+
+    .error {
+      color: #e63946;
+      font-size: 0.9rem;
+      display: none;
+      margin-top: 8px;
+    }
+
+    @keyframes fadeInPage {
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      to { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lock-card">
+    <h2>Enter the secret code 💌</h2>
+    <h3>monthsary natin ha</h3>
+    <h5>no special characters, no spaces, no caps</h5>
+    <h6>monthdateyear</h6>
+    <input type="password" id="codeInput" placeholder="Type here..." />
+    <button onclick="checkCode()">Enter</button>
+    <p id="errorMsg" class="error">Wrong code! Try again 😢</p>
+  </div>
+
+  <script>
+    function checkCode() {
+      const correctCode = "october112025"; // 💖 change this password
+      const input = document.getElementById("codeInput").value.trim();
+      const error = document.getElementById("errorMsg");
+
+      if (input === correctCode) {
+        document.body.style.transition = "opacity 0.6s ease";
+        document.body.style.opacity = "0";
+        setTimeout(() => {
+          window.location.href = "home.html";
+        }, 600);
+      } else {
+        error.style.display = "block";
+      }
+    }
+
+    document.getElementById("codeInput").addEventListener("keypress", e => {
+      if (e.key === "Enter") checkCode();
+    });
+  </script>
+</body>
+</html>
